@@ -1,0 +1,27 @@
+Numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9]
+
+first = 0
+last = len(Numbers) - 1
+
+def BinarySearch(Numbers, target, first, last):
+    midpoint = (first+last) // 2
+    index = -1
+    if (first > last):
+        return index
+    if (Numbers[midpoint] == target):
+        index = midpoint
+        return index
+      
+    else:
+        if (Numbers[midpoint] < target):
+            return BinarySearch(Numbers, target, midpoint + 1, last)
+        else:
+            return BinarySearch(Numbers, target, first, midpoint - 1)
+
+target = int(input("Enter search item - "))
+result = BinarySearch(Numbers, target, first, last)
+if (result == -1):
+    print(target, "NOT IN LIST")
+else:
+    print (target, "is at", "Index -", result)
+

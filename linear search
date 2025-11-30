@@ -1,0 +1,22 @@
+numlist = [1, 2, 3, 4]
+searchitem = int(input("Enter search item - "))
+
+def LinearSearch(pitem, plist):
+    index = -1
+    i = 0
+    found = False
+    length = len(plist)
+    while (i < length) & (found == False):
+        if (plist[i] == pitem):
+            index = i
+            found = True
+        else:
+            i = i + 1
+
+    if (index == -1):
+        return ("Item not in list")
+    else:
+        return ("Index of item - ", index)
+
+result = LinearSearch(searchitem, numlist)
+print(result)
